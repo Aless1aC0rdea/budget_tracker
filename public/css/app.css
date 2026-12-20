@@ -1,0 +1,172 @@
+/*
+ * Budget Tracker – stilul aplicației.
+ * Spec 3.11 (interfață): paginile se afișează fără derulare orizontală între 360 px și 1920 px.
+ * Tabelele late au propriul container cu derulare (.table-wrap), nu pagina.
+ */
+:root {
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --ink: #18231f;
+  --muted: #5d6b65;
+  --line: #d9e0dc;
+  --brand: #0f6b57;
+  --brand-ink: #ffffff;
+  --brand-soft: #e3f1ec;
+  --income: #17784f;
+  --expense: #b4372f;
+  --green: #2e8b57;
+  --yellow: #d39a17;
+  --red: #c0392b;
+  --error: #c0392b;
+  --error-soft: #fbeceb;
+  --success-soft: #e6f4ec;
+  --radius: 10px;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --mono: Consolas, "SFMono-Regular", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 var(--font);
+}
+
+a { color: var(--brand); }
+
+h1 { font-size: 1.6rem; margin: 0 0 16px; }
+h2 { font-size: 1.2rem; margin: 0 0 12px; }
+
+/* ---------- Bara de sus și meniul (spec 3.1) ---------- */
+.topbar { background: var(--brand); color: var(--brand-ink); }
+.topbar-inner {
+  max-width: 1100px; margin: 0 auto; padding: 10px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
+}
+.brand { color: var(--brand-ink); font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+.nav { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; flex: 1 1 auto; }
+.nav a {
+  color: var(--brand-ink); text-decoration: none; padding: 6px 10px; border-radius: 6px; display: block;
+}
+.nav a:hover { background: rgba(255,255,255,.12); }
+.nav a.active { background: rgba(255,255,255,.22); font-weight: 600; }
+.user-area { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.username { font-weight: 600; }
+.lang-switch { display: inline-flex; border: 1px solid rgba(255,255,255,.5); border-radius: 6px; overflow: hidden; }
+.lang-switch a { color: var(--brand-ink); text-decoration: none; padding: 3px 9px; font-size: .85rem; }
+.lang-switch a.active { background: var(--brand-ink); color: var(--brand); font-weight: 700; }
+.logout-form { margin: 0; }
+.btn-logout {
+  background: transparent; color: var(--brand-ink); border: 1px solid rgba(255,255,255,.5);
+  border-radius: 6px; padding: 4px 10px; font: inherit; font-size: .9rem; cursor: pointer;
+}
+.btn-logout:hover { background: rgba(255,255,255,.12); }
+
+/* ---------- Conținut ---------- */
+.container { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+.narrow { max-width: 460px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 20px;
+}
+.page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.page-head h1 { margin: 0; }
+.muted { color: var(--muted); }
+
+/* ---------- Mesaje ---------- */
+.flash { border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
+.flash-success { background: var(--success-soft); border: 1px solid #b9dfc8; }
+.flash-error { background: var(--error-soft); border: 1px solid #efc2bd; color: var(--error); font-weight: 600; }
+.notice { padding: 14px; border: 1px dashed var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); }
+
+/* ---------- Formulare ---------- */
+.form-grid { display: grid; gap: 14px; }
+.field label, .field .label { display: block; font-weight: 600; margin-bottom: 4px; }
+.field input[type=text], .field input[type=email], .field input[type=password],
+.field input[type=date], .field select {
+  width: 100%; padding: 9px 10px; font: inherit; border: 1px solid #b9c4bf; border-radius: 6px; background: #fff; color: var(--ink);
+}
+.field input:focus, .field select:focus, .btn:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 3px solid #8fd3bf; outline-offset: 1px;
+}
+.field.has-error input, .field.has-error select { border-color: var(--error); }
+.hint { color: var(--muted); font-size: .85rem; margin: 3px 0 0; }
+/* Spec 3.1: mesajele de eroare apar cu roșu, sub câmpul la care se referă. */
+.field-error { color: var(--error); font-size: .9rem; margin: 4px 0 0; }
+.radio-row { display: flex; flex-wrap: wrap; gap: 16px; }
+.radio-row label { font-weight: 400; display: inline-flex; gap: 6px; align-items: center; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.btn {
+  display: inline-block; border: 1px solid var(--brand); background: var(--brand); color: var(--brand-ink);
+  border-radius: 6px; padding: 9px 16px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn-secondary { background: var(--surface); color: var(--brand); }
+.btn-danger { background: var(--red); border-color: var(--red); }
+.btn-small { padding: 4px 10px; font-size: .9rem; font-weight: 500; }
+
+/* Filtrele (spec 3.5) */
+.filters { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); align-items: end; }
+
+/* ---------- Tabele ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.actions-cell { white-space: nowrap; }
+td.actions-cell form { display: inline; }
+.amount-income { color: var(--income); }
+.amount-expense { color: var(--expense); }
+.badge { display: inline-block; font-size: .78rem; padding: 1px 8px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); }
+.badge-expense { background: #f8e5e3; color: var(--expense); }
+
+/* ---------- Panou (spec 3.4) ---------- */
+.stats { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 20px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.stat .label { color: var(--muted); font-size: .9rem; }
+.stat .value { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat-main .value { font-size: 2rem; }
+/* Spec 3.4: un sold negativ se afișează cu roșu și cu semnul minus. */
+.negative { color: var(--red); }
+.alerts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.alerts li { border-left: 4px solid var(--red); background: var(--error-soft); padding: 8px 12px; border-radius: 4px; }
+
+/* ---------- Bugete (spec 3.7) ---------- */
+.budget-list { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.budget { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.budget h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.budget dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0 0 10px; }
+.budget dt { color: var(--muted); }
+.budget dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.bar { height: 12px; background: #e6ebe8; border-radius: 999px; overflow: hidden; }
+.bar > span { display: block; height: 100%; }
+.bar-green > span { background: var(--green); }
+.bar-yellow > span { background: var(--yellow); }
+.bar-red > span { background: var(--red); }
+.budget-percent { font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.budget-msg { margin: 4px 0 0; font-weight: 600; }
+.msg-yellow { color: #8a6200; }
+.msg-red { color: var(--red); }
+
+/* ---------- Rapoarte (spec 3.8) ---------- */
+.charts { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.chart-box { position: relative; min-height: 300px; }
+
+/* ---------- Help (spec 3.9) ---------- */
+.help-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; padding: 0; list-style: none; }
+.help-section ol { margin: 0; padding-left: 20px; }
+.help-section li { margin-bottom: 6px; }
+
+/* ---------- Paginare ---------- */
+.pagination { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 14px; }
+
+@media (max-width: 600px) {
+  h1 { font-size: 1.35rem; }
+  .card { padding: 14px; }
+  .stat-main .value { font-size: 1.6rem; }
+}
